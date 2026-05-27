@@ -1,0 +1,386 @@
+<pdf>
+        <head>
+            <link name="roboto" type="font" subtype="opentype" src="https://5107812.app.netsuite.com/core/media/media.nl?id=2674&amp;c=5107812_SB1&amp;h=3f8667dc9e9fb720ae74&amp;_xt=.ttf" src-bold="https://5107812.app.netsuite.com/core/media/media.nl?id=2674&amp;c=5107812_SB1&amp;h=3f8667dc9e9fb720ae74&amp;_xt=.ttf" src-italic="https://5107812.app.netsuite.com/core/media/media.nl?id=2674&amp;c=5107812_SB1&amp;h=3f8667dc9e9fb720ae74&amp;_xt=.ttf" src-bolditalic="https://5107812.app.netsuite.com/core/media/media.nl?id=2674&amp;c=5107812_SB1&amp;h=3f8667dc9e9fb720ae74&amp;_xt=.ttf" bytes="2" />
+        <#if .locale == "ru_RU">
+            <link name="verdana" type="font" subtype="opentype" src="${nsfont.verdana}" src-bold="${nsfont.verdana_bold}" bytes="2" />
+        </#if>
+        <#assign origlocale=.locale>
+        <macrolist>
+        <!-- HEADER START -->
+            <macro id="nlheader">
+            <table class="header">
+                <tr>
+                    <td width="52%">
+<div><#if record.salesrep.internalid?contains("1598916")><img src="https://5107812.app.netsuite.com/core/media/media.nl?id=7578114&amp;c=5107812&amp;h=zfmQY2ewODabRVQu08P-rAzLW-xk7fGTogsAx7iyUZdpuCBg" style="width: 259px; height: 65px;" /><#else><img src="https://5107812.app.netsuite.com/core/media/media.nl?id=11&amp;c=5107812&amp;h=0enV1DeZahza2DT7IE31LiqzQcJT11dXdip2O1rrBMMvFqBY" style="width: 251px; height: 47px;" /></#if></div>
+                    </td>
+                    <td style="vertical-align: middle; font-size: 11pt;"><b>PROFORMA INVOICE</b></td>
+                    <td>
+                        <p align="right"><span style="font-size: 8pt; font-weight: normal;"><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Side <#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Sida <#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Side <#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Sivu<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Page <#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Page <#else>Page </#if><pagenumber/> / <totalpages/></span></p>
+                    </td>
+                </tr>
+
+            </table>
+            </macro>
+        <!-- HEADER END -->
+        <!-- FOOTER START -->
+        <macro id="nlfooter">
+            <div><hr /></div>    
+            <p width="100%">
+                <div width="30%" float="left" clear="none">
+                    <table class="footer">
+                        <tr>
+                                <td>${subsidiary.mainaddress_text}</td>
+                        </tr>
+                    </table>
+                </div>
+                <div width="37%" float="left" clear="none">
+                    <table class="footer">
+                        <tr>
+                            <td width="35%"><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Foretaksregisteret<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Org.nr.<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>CVR-nr.<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Y-Tunnus<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Identifiant d'entreprise<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>USt-IDNr<#else>Business ID</#if>:</td>
+                            <td>${subsidiary.custrecord_sta_einvoicing_payee_busin_id}</td>
+                        </tr>
+                        <tr>
+                            <td width="35%"><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>MVA-nr.<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>VAT-nr.<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Moms reg.nr.<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>ALV-nro.<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>n° TVA<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>USt-IDNr<#else>VAT number</#if>:</td>
+                            <td>${subsidiary.custrecord_sta_einvoicing_payee_vat}</td>
+                        </tr>
+                        <tr>
+                            <td><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Telefon<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Telefonnummer<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Telefonnummer<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Puhelinnumero<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Numéro de téléphone<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Telefonnummer<#else>Phone</#if>:</td>
+                            <td>${subsidiary.custrecord_invoice_company_phone}</td>
+                        </tr>
+                        <tr>
+                            <td><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>E-post<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>E-post<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>E-mail<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Sähköposti<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Email<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Email<#else>Email</#if>:</td>
+                            <td>${subsidiary.custrecord_invoice_company_email}</td>
+                        </tr>
+                    </table>
+                </div>
+                <div width="33%" float="left" clear="none">
+                    <table class="footer">
+                        <tr>
+                            <td width="35%">
+                                <p>IBAN 1:<br />BIC/SWIFT:<br />Bank name:<br />Bank address:</p>
+                                <p><#if record.custbody_sta_einvoicing_payee_iban2?has_content>IBAN 2:</#if>
+                                <#if record.custbody_payee_bic2?has_content><br />BIC/SWIFT 2:</#if></p>
+                                <p><#if record.custbody_sta_einvoicing_payee_iban3?has_content>IBAN 3:</#if>
+                                <#if record.custbody_payee_bic3?has_content><br />BIC/SWIFT 3:</#if></p>
+                            </td>
+                            <td>
+                                <p>${record.custbody_sta_einvoicing_payee_iban}<br />${record.custbody_payee_bic}<br />${record.custbody_sta_tx_bankname}<br />${record.custbody_sta_tx_bankaddress}</p>
+                                <p><#if record.custbody_sta_einvoicing_payee_iban2?has_content>${record.custbody_sta_einvoicing_payee_iban2}</#if>
+                                <#if record.custbody_payee_bic2?has_content><br />${record.custbody_payee_bic2}</#if></p>
+                                <p><#if record.custbody_sta_einvoicing_payee_iban3?has_content>${record.custbody_sta_einvoicing_payee_iban3}</#if>
+                                <#if record.custbody_payee_bic3?has_content><br />${record.custbody_payee_bic3}</#if></p>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </p>
+        </macro>
+    <!-- footer end -->
+    </macrolist>
+    <!-- CSS START -->
+    <style type="text/css">
+    table {
+        <#if .locale == "zh_CN">
+        font-family: stsong, sans-serif;
+        <#elseif .locale == "zh_TW">
+        font-family: msung, sans-serif;
+        <#elseif .locale == "ja_JP">
+        font-family: heiseimin, sans-serif;
+        <#elseif .locale == "ko_KR">
+        font-family: hygothic, sans-serif;
+        <#elseif .locale == "ru_RU">
+        font-family: verdana;
+        <#else>
+        font-family: roboto, sans-serif;
+        </#if>
+        font-size: 9pt;
+        table-layout: fixed;
+    }
+    table.footer {
+        width: 100%;
+        font-size: 8pt;
+        margin-top: -16px;
+        line-height: 125%;
+    }
+    p.headertext {
+        color: #000000; 
+        font-size: 12pt;
+        margin-left: 325px;
+        font-weight: bold;
+    }
+    th {
+        font-weight: bold;
+        font-size: 8pt;
+        color: white;
+        vertical-align: middle;
+        background-color: #666666;
+    }
+    hr {
+        margin-left: -45px;
+        margin-right: -45px;
+        width: 200%;
+        height: 1px;
+        background-color: #CCCCCC;
+    }
+    td p {
+        text-align: left;
+        font-family: roboto, sans-serif;
+    }
+    th p {
+        text-align: left;
+        font-family: roboto, sans-serif;
+    }
+    table.header {
+        width: 100%;
+    }
+    table.items {
+        font-size: 9pt;
+    }
+    table.total {
+        margin-left: 0px;
+        margin-right: 0px;
+    }
+    table.addresses {
+        width: 100%; 
+        padding-top: 15px;
+        margin-left: 0px; 
+        line-height: 125%;
+    }
+    h3 {
+        font: roboto;
+        font-size: 16pt;
+        color: #666666;
+        display: inline;
+        margin: 0px;
+        padding: 0px;
+    }
+    table.sta_dt_total {
+        width: 100%;
+    }
+    td.sta_gsg_details_r {
+        height: 20px;
+        margin-left: -25px;
+    }
+    table.sta_flo_details {
+        background-color: #F8F8F8;
+        border: 1px solid #666666;
+        padding: 7px;
+    }
+    </style>
+    <!-- CSS END -->
+    </head>
+    <body header="nlheader" header-height="8%" footer="nlfooter" footer-height="9%" size="A4">
+        <!-- Billing&Shipping address & Memo -->
+        <p width="100%">
+
+            <div width="100%" float="left" clear="none">
+                <table class="addresses">
+
+                    <tr>
+                              <td><b><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Faktura adresse<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Fakturaadress<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Faktura adresse<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Laskutusosoite<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Adresse de facturation<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Rechnungsanschrift<#else>Invoice adress</#if></b></td>
+                                                              <td><b><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Leverings adresse<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Leveringsadress<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Leverings adresse<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Vipujen osoite<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Adresse de livraison<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Lieferadresse<#else>Shipping adress</#if></b></td>
+                      </tr>
+                      <tr>
+                        <td width="50%">
+                            ${record.billaddress}
+                        </td>
+                        <td width="50%">
+                            ${record.shipaddress}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+                                                                                                                    <div width="52%" float="left" clear="none">
+                <table width="100%" style="padding-top: 15px;">
+              <tr height="20px">
+                  <td width="40%"><b>Proforma Number</b></td>
+
+                                      <td>${record.tranid}</td>
+              </tr>
+
+                   <tr height="20px">
+                  <td><b>Proforma date</b></td>
+                  <td>${record.shipdate}</td>
+              </tr>
+<tr height="20px">
+                  <td><b><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Moms nr<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Moms nr<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Moms nr<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Asiakas ALV-numero<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Client TVA non<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Customer VAT no<#else>Customer VAT no</#if></b></td>
+                  <td>${record.custbody_tx_vatnumber}</td>
+              </tr>
+          </table>
+</div>
+  <div width="48%" float="left" clear="right"> 
+                          <table width="100%" style="padding-top: 15px;">
+                                              <tr height="20px">
+                  <td><b><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Kundenr <#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Kundnr<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Kundenr <#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Asiakasnumero<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Client non<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Kunden-Nr<#else>Customer number</#if></b></td>
+                  <td>${record.accountnumber}</td>
+              </tr>
+              <tr height="20px">
+                  <td><b><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>P.O.<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>P.O.<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>P.O.<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>P.O.<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>P.O.<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>P.O.<#else>Customer PO</#if></b></td>
+                  <td>${record.otherrefnum}</td>
+              </tr>
+
+             <tr height="20px">
+                  <td><b><#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Deres referanse<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Er referens<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Din henvisning<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Viitteesi<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Votre référence<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Deine referenz<#else>Your reference</#if></b></td>
+                  <td>${record.custbody_sta_nord_yourref}</td>
+              </tr>
+                                 
+
+
+                     </table>
+
+            </div>
+        </p>
+      		
+        <!-- Items -->
+        <!-- <table class="items" style="width: 100%; margin-top: 20px;">
+            <#assign lastitem='x'>
+            <#assign lastqty=0>
+            <#assign isum=0>
+            <#list record.item?sort_by('custcol_sta_trimtex_parent_design') as item>
+                <#if item_index==0>    
+                <thead>
+                    <tr>
+                        <th align="center" style="border-right: 2px solid white; width: 20%;">Product no</th>
+                        <th align="center" style="border-right: 2px solid white; width: 30%;">
+                            <#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Produkt<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Produkt<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Produkt<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Tuote<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Product<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Produkt<#else>Product</#if>
+                        </th>
+                        <th align="center" style="border-right: 2px solid white; padding: 10px 6px; width: 8%;">
+                            <#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Antall<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Antal<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Antal<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Määrä<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")><#elseif record.custbody_sta_trimtex_cust_language?contains("German")><#else>Quantity</#if>
+                        </th>
+                        item.rate
+                        <#if record.custbody_sta_trimtex_excl_disc?string("true", "false") == "true"><th align="center" style="border-right: 2px solid white; padding: 10px 6px; width: 20%;">
+                        <#else><th align="center" style="border-right: 2px solid white; padding: 10px 6px; width: 11%;"></#if>    
+                            <#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Din stk. pris<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Ert. pris<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Stk. pris<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Teidän hinta<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Your unit price<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Dein Stückpreis<#else>Your unit price</#if>
+                        </th>
+                        <th align="center" style="width: 20%;">
+                            <#if record.custbody_sta_trimtex_cust_language?contains("Norwegian") || record.entity.language?contains("Norsk")>Total beløp<#elseif record.custbody_sta_trimtex_cust_language?contains("Swedish") || record.entity.language?contains("Svenska")>Totalt belopp<#elseif record.custbody_sta_trimtex_cust_language?contains("Danish") || record.entity.language?contains("Dansk")>Samlede beløb<#elseif record.custbody_sta_trimtex_cust_language?contains("Finnish")>Kokonaissumma<#elseif record.custbody_sta_trimtex_cust_language?contains("French (France)")>Total amount<#elseif record.custbody_sta_trimtex_cust_language?contains("German")>Gesamtpreis<#else>Total amount</#if>
+                        </th>
+                    </tr>
+                </thead>
+                </#if>
+                <tr>
+                    <td style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; border-left: 1px solid #666666; background-color: #FFFFFF;"> ${item.itemid} ${item.custcol_sta_tri_parent_item}: ${item.custcol_sta_tx_design}-${item.custcol_sta_tx_size}</td>
+                    <td style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF">${item.custcol_so_displayname} <#if item.custcol_sta_tx_size?has_content><br />Size: ${item.custcol_sta_tx_size}</#if></td>
+                    <td align="center" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF">${item.quantity} ${item.units}</td>
+                    IF EXCLUDE VAT is checked display custcol_sta_trimtex_rate_inclvat instead of rate
+                    <#if record.custbody_sta_trimtex_excl_vat?string("true", "false") == "true">
+                    <td align="center" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF">
+                        Strip decimals for SEK, NOK, DKK
+                        <#if record.currency?contains("SEK") || record.currency?contains("NOK") ||record.currency?contains("DKK")>
+                            ${item.custcol_sta_trimtex_rate_inclvat?keep_before_last(".")} ${record.currency?replace("SEK","kr")?replace("NOK","kr")?replace("DKK","kr")}
+                        <#else>
+                            ${item.custcol_sta_trimtex_rate_inclvat}
+                        </#if>
+                    </td>
+                    <#else>
+                    <td align="center" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF">
+                        Strip decimals for SEK, NOK, DKK
+                        <#if record.currency?contains("SEK") || record.currency?contains("NOK")>
+                            ${item.rate?keep_before_last(",")} ${record.currency?replace("SEK","kr")?replace("NOK","kr")?replace("DKK","kr")}
+                        <#else>
+                            ${item.rate}
+                        </#if>
+                    </td>
+                    </#if>
+                    END IF EXCLUDE VAT is checked display custcol_sta_trimtex_rate_inclvat instead of rate
+                    IF EXCLUDE VAT is checked display grossamt_inclvat instead of amount                
+                    <#if record.custbody_sta_trimtex_excl_vat?string("true", "false") == "true">
+                    <td style="border-bottom: 1px solid #666666; border-right: 1px solid #666666; background-color: #F8F8F8;" align="right"><p style="margin-right: 7px; font-size: 9pt;">
+                        <#if record.currency?contains("SEK") || record.currency?contains("NOK")>
+                            ${item.grossamt?keep_before_last(".")} ${record.currency?replace("SEK","kr")?replace("NOK","kr")?replace("DKK","kr")}
+                        <#else>
+                            ${item.grossamt}
+                        </#if>
+                    </p>
+                    </td>
+                    <#else>
+                    <td style="border-bottom: 1px solid #666666; border-right: 1px solid #666666; background-color: #F8F8F8;" align="right"><p style="margin-right: 7px; font-size: 9pt;">
+                        <#if record.currency?contains("USD") || record.currency?contains("GBP")>
+                            ${item.amount?keep_before_last(".")} ${record.currency?replace("SEK","kr")?replace("NOK","kr")?replace("DKK","kr")}
+                        <#else>
+                            ${item.amount}
+                        </#if>
+                    </p>
+                    </td>
+                    </#if>
+                    <td style="border-bottom: 1px solid #666666; border-right: 1px solid #666666; background-color: #F8F8F8;" align="right">${item.amount}</td>
+                </tr>
+            </#list>
+        </table> -->
+        <!-- End items -->
+        <!-- Proforma -->
+		<#if record.custpage_proforma_to_print?has_content>
+		<#assign proforma = record.custpage_proforma_to_print?eval />
+		<table class="items" style="width: 100%; margin-top: 20px;">
+			<#assign lastitem='x'>
+            <#assign lastqty=0>
+            <#assign isum=0>
+            <thead>
+            	<tr>
+            		<th align="center" style="border-right: 2px solid white; width: 25%; padding: 10px 6px;">Description</th>
+            		<th align="center" style="border-right: 2px solid white; width: 10%;">Co. of origin</th>
+            		<th style="border-right: 2px solid white; width: 15%; padding: 10px 6px;">Tariff no</th>
+            		<th align="center" style="border-right: 2px solid white; width: 10%;">Price</th>
+            		<th align="center" style="border-right: 2px solid white; width: 10%;">Quantity</th>
+            		<th align="center" style="border-right: 2px solid white; width: 10%;">Weight netto</th>
+            		<th align="right" style="width: 15%; padding: 10px 6px;">Value ${record.currency}</th>
+            	</tr>
+            </thead>
+            <#list proforma as proforma_line>
+            	<tr>
+            		<td style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; border-left: 1px solid #666666; background-color: #FFFFFF; padding: 5px 6px;"> ${proforma_line.tarif_desc}</td>
+            		<td align="center" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF; padding: 5px 6px;">${proforma_line.origin}</td>
+            		<td style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF; padding: 5px 6px;">${proforma_line.tarif_code}</td>
+            		<td align="center" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF; padding: 5px 6px;">${proforma_line.amount_unit?string('0.00')}</td>
+            		<td align="center" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF; padding: 5px 6px;">${proforma_line.quantity}</td>
+            		<td align="center" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF; padding: 5px 6px;">${proforma_line.weight}</td>
+            		<td align="right" style="border-right: 1px solid #666666; border-bottom: 1px solid #666666; background-color: #FFFFFF; padding: 5px 6px;">${proforma_line.amount}</td>
+            	</tr>
+            </#list>
+		</table>
+		</#if>
+		<table class="items" style="width: 100%; margin-top: 10px;">
+        	<tr>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 10px 6px; width: 20%;font-weight: bold;">TOTAL</td>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 10px 6px; width: 15%;"></td>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 10px 6px; width: 15%;"></td>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 10px 6px; width: 10%;"></td>
+        		<td align="center" style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 10px 6px; width: 10%;font-weight: bold;">${record.custpage_proforma_total_quantity}</td>
+        		<td align="center" style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 10px 6px; width: 10%;font-weight: bold;">${record.custpage_proforma_total_weight?string('0.00')}</td>
+        		<td align="right" style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 10px 6px; width: 15%;font-weight: bold;">   ${record.custpage_proforma_total}<!--  ${record.total}--></td>
+        	</tr>
+        </table>
+        <#if record.custpage_proforma_total_orgin?has_content>
+		<#assign origin = record.custpage_proforma_total_orgin?eval />
+        <table class="items" style="width: 100%; margin-top: 5px;">
+        	<#list origin as origin_line>
+        	<tr>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 5px 6px; width: 20%;">TOTAL ${origin_line.origin}</td>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 5px 6px; width: 15%;"></td>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 5px 6px; width: 15%;"></td>
+        		<td style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 5px 6px; width: 10%;"></td>
+        		<td align="center" style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 5px 6px; width: 10%;"></td>
+        		<td align="center" style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 5px 6px; width: 10%;"></td>
+        		<td align="right" style="border-top: 1.5px solid #666666; background-color: #FFFFFF; padding: 5px 6px; width: 15%;">${origin_line.total}</td>
+        	</tr>
+        	</#list>
+        </table>
+        </#if>
+
+        <table style="margin-top: 25px;">
+
+                                <tr>
+                <td>Delivery terms: ${record.custbody_sta_uf_deliveryterm}<br /></td>
+            </tr>
+            <tr>
+                <td>${record.custbody_tx_proformatext}
+                  
+<br />                  
+</td>
+            </tr>
+
+          
+        </table>
+
+    </body>
+    </pdf>
